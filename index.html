@@ -1,0 +1,104 @@
+<select id="nivel" onchange="reiniciarJuego()">
+  <option value="modulo1">Modulo 1</option>
+  <option value="modulo2">Modulo 2</option>
+  <option value="modulo3">Modulo 3</option>
+  <option value="avanzados">Avanzados</option>
+</select>
+
+<button onclick="mostrarPista()">Mostrar pista</button>
+<button onclick="mostrarRespuesta()">Mostrar respuesta</button>
+<button onclick="reiniciarJuego()">Reiniciar</button>
+<img id="clue" src="home.png" alt="Pista">
+<img id="answer" src="" alt="Respuesta" style="display:none;">
+
+
+<script>
+  const niveles = {
+    modulo1: [
+      { pista: 'Modulo1/ayoubtxt1a.png', respuesta: 'Modulo1/ayoub1b.png' },
+      { pista: 'Modulo1/ayoubtxt2a.png', respuesta: 'Modulo1/ayoub1b.png' },
+      { pista: 'Modulo1/ayoubtxt3a.png', respuesta: 'Modulo1/ayoub1b.png' },
+      { pista: 'Modulo1/ayoubtxt4a.png', respuesta: 'Modulo1/ayoub1b.png' },
+      { pista: 'Modulo1/ayoubtxt5a.png', respuesta: 'Modulo1/ayoub1b.png' },
+      { pista: 'Modulo1/mksariatxt1a.png', respuesta: 'Modulo1/mksaria1b.png' },
+      { pista: 'Modulo1/malfuftxt1a.png', respuesta: 'Modulo1/malfuf1b.png' },
+      { pista: 'Modulo1/malfuftxt2a.png', respuesta: 'Modulo1/malfuf1b.png' },
+      { pista: 'Modulo1/malfuftxt3a.png', respuesta: 'Modulo1/malfuf1b.png' },
+      { pista: 'Modulo1/maksumn1a.png', respuesta: 'Modulo1/maksum1b.png' },
+      { pista: 'Modulo1/maksumtxt1a.png', respuesta: 'Modulo1/maksum1b.png' },
+      { pista: 'Modulo1/maksumtxt2a.png', respuesta: 'Modulo1/maksum1b.png' },
+      { pista: 'Modulo1/maksumtxt3a.png', respuesta: 'Modulo1/maksum1b.png' },
+      { pista: 'Modulo1/saidin1a.png', respuesta: 'Modulo1/saidi1b.png' },
+      { pista: 'Modulo1/saiditxt1a.png', respuesta: 'Modulo1/saidi1b.png' },
+      { pista: 'Modulo1/saiditxt2a.png', respuesta: 'Modulo1/saidi1b.png' },
+      { pista: 'Modulo1/baladin1a.png', respuesta: 'Modulo1/baladi1b.png' },
+      { pista: 'Modulo1/baladitxt1a.png', respuesta: 'Modulo1/baladi1b.png' },
+      { pista: 'Modulo1/baladitxt2a.png', respuesta: 'Modulo1/baladi1b.png' },
+      { pista: 'Modulo1/tabltxt1a.png', respuesta: 'Modulo1/tabl1b.png' },
+      { pista: 'Modulo1/ciftetellitxt1a.png', respuesta: 'Modulo1/ciftetelli1b.png' }
+    ],
+    modulo2: [
+      { pista: 'Modulo2/fallahitxt1a.png', respuesta: 'Modulo2/fallahi1b.png' },
+      { pista: 'Modulo2/karatchitxt1a.png', respuesta: 'Modulo2/karatchi1b.png' },
+      { pista: 'Modulo2/karatchitxt1a.png', respuesta: 'Modulo2/karatchi1b.png' },
+      { pista: 'Modulo2/karatchitxt2a.png', respuesta: 'Modulo2/karatchi1b.png' },
+      { pista: 'Modulo2/karatchitxt3a.png', respuesta: 'Modulo2/karatchi1b.png' },
+      { pista: 'Modulo2/karatchitxt4a.png', respuesta: 'Modulo2/karatchi1b.png' },
+      { pista: 'Modulo2/foxtxt1a.png', respuesta: 'Modulo2/fox1b.png' },
+      { pista: 'Modulo2/rumbatxt1a.png', respuesta: 'Modulo2/rumba1b.png' },
+      { pista: 'Modulo2/bolerotxt1a.png', respuesta: 'Modulo2/bolero1b.png' },
+      { pista: 'Modulo2/masmouditxt1a.png', respuesta: 'Modulo2/masmoudi1b.png' },
+      { pista: 'Modulo2/masmouditxt2a.png', respuesta: 'Modulo2/masmoudi1b.png' },
+      { pista: 'Modulo2/mosalastxt1a.png', respuesta: 'Modulo2/mosalas1b.png' },
+      { pista: 'Modulo2/mosalastxt2a.png', respuesta: 'Modulo2/mosalas1b.png' }
+    ],
+    modulo3: [
+      { pista: 'Modulo3/sauditxt1a.png', respuesta: 'Modulo3/saudi1b.png' },
+      { pista: 'Modulo3/sauditxt2a.png', respuesta: 'Modulo3/saudi1b.png' },
+      { pista: 'Modulo3/nawaritxt1a.png', respuesta: 'Modulo3/nawari1b.png' },
+      { pista: 'Modulo3/nawaritxt2a.png', respuesta: 'Modulo3/nawari1b.png' },
+      { pista: 'Modulo3/nawaritxt3a.png', respuesta: 'Modulo3/nawari1b.png' },
+      { pista: 'Modulo3/nawaritxt4a.png', respuesta: 'Modulo3/nawari1b.png' },
+      { pista: 'Modulo3/tawiltxt1a.png', respuesta: 'Modulo3/tawil1b.png' },
+      { pista: 'Modulo3/wahdaktxt1a.png', respuesta: 'Modulo3/wahdak1b.png' }
+    ],
+    avanzados: [
+      { pista: 'Avanzados/jerktxt1a.png', respuesta: 'Avanzados/jerk1b.png' },
+      { pista: 'Avanzados/bambitxt1a.png', respuesta: 'Avanzados/bambi1b.png' },
+      { pista: 'Avanzados/congatxt1a.png', respuesta: 'Avanzados/conga1b.png' },
+      { pista: 'Avanzados/zaffatxt1a.png', respuesta: 'Avanzados/zaffai1b.png' },
+      { pista: 'Avanzados/hajjatxt1a.png', respuesta: 'Avanzados/hajja1b.png' }
+    ]
+
+  };
+
+  let indiceActual = null;
+
+  function obtenerNivel() {
+    return document.getElementById('nivel').value;
+  }
+
+  function mostrarPista() {
+    const nivel = obtenerNivel();
+    const pares = niveles[nivel];
+    indiceActual = Math.floor(Math.random() * pares.length);
+    document.getElementById('clue').src = pares[indiceActual].pista;
+    document.getElementById('answer').style.display = 'none';
+  }
+
+  function mostrarRespuesta() {
+    const nivel = obtenerNivel();
+    const pares = niveles[nivel];
+    if (indiceActual !== null) {
+      document.getElementById('answer').src = pares[indiceActual].respuesta;
+      document.getElementById('answer').style.display = 'block';
+    }
+  }
+
+  function reiniciarJuego() {
+    indiceActual = null;
+    document.getElementById('clue').src = 'home.png';
+    document.getElementById('answer').src = '';
+    document.getElementById('answer').style.display = 'none';
+  }
+</script>
